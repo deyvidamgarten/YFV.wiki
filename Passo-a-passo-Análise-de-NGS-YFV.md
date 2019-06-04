@@ -16,13 +16,13 @@ cp path/to/sequenced/files fastq/
 ```
 fastqc fastq/${FILE1}.fastq.gz fastq/${FILE2}.fastq.gz --outdir=passedQC/
 ```
-#### 2. Filtros de qualidade e trimagem
+#### 3. Filtros de qualidade e trimagem
 
 ```
 cutadapt -q 25,25 -m 50 --max-n 0 -u 9 -u -5 -U 9 -U -5 -o passedQC/${FILE1}_cutadapt.fastq -p passedQC/${FILE2}_cutadapt.fastq fastq/${FILE1}.fastq.gz fastq/${FILE2}.fastq.gz > passedQC/summary_cutadapt.log
 ```
 
-#### 3. Mapeamento dos reads com bwa
+#### 4. Mapeamento dos reads com bwa
 
 Indexar a referência
 ```
@@ -33,7 +33,7 @@ Alinhamento
 bwa mem -t 12 reference/HCV_1AI.fasta passedQC/HCV1A_cutadapt_R1.fastq passedQC/HCV1A_cutadapt_R2.fastq | samtools view -b > mapped/$SAMPLE_mapped_$REFERENCE.bam
 ```
 
-#### 4. Limpeza e ordenação dos alinhamentos com Samtools
+#### 5. Limpeza e ordenação dos alinhamentos com Samtools
 Remoção de reads com alinhamento secundário, suplementar, com qualidade de mapeamento < 30 ou não mapeados:
 ```
 samtools view -F 800 -F 100 -F 4 -q 30 -b mapped/$SAMPLE_mapped_$REFERENCE.bam > mapped/$SAMPLE_mapped_$REFERENCE_clean.bam
@@ -47,7 +47,7 @@ Indexar BAM
 samtools index mapped/$SAMPLE_mapped_${REFERENCE}_clean.bam_sorted.bam
 ```
 
-#### 5. Chamada de variantes com FreeBayes
+#### 6. Chamada de variantes com FreeBayes
 ```
 freebayes -f reference/$REFERENCE.fasta -b mapped/$SAMPLE_mapped_$REFERENCE_clean.bam_sorted.bam \
 -v variants/variants_${FILE}.vcf -p 4 -F 0.1

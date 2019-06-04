@@ -17,6 +17,8 @@ mv $FILE2 fastq/
 ```
 fastqc fastq/${FILE1}.fastq.gz fastq/${FILE2}.fastq.gz --outdir=passedQC/
 ```
+Verificar o arquivo HTML em passedQC
+
 #### 3. Filtros de qualidade e trimagem
 
 ```

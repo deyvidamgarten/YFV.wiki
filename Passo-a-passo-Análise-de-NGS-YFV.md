@@ -9,7 +9,8 @@ mkdir fastq reference mapped passedQC variants
 ```
 Copiar os dados brutos (.fastqc.gz) da pasta do sequenciador para a pasta *fastq*
 ```
-cp path/to/sequenced/files fastq/
+mv $FIL1 fastq/
+mv $FILE2 fastq/
 ```
 
 #### 2. Verificar a qualidade do sequenciamento

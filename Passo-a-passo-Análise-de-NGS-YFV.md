@@ -43,5 +43,7 @@ samtools index mapped/$SAMPLE_mapped_${REFERENCE}_clean.bam_sorted.bam
 ```
 
 #### 5. Chamada de variantes com FreeBayes
+```
 freebayes -f reference/$REFERENCE.fasta -b mapped/$SAMPLE_mapped_$REFERENCE_clean.bam_sorted.bam \
 -v variants/variants_${FILE}.vcf -p 4 -F 0.1
+```

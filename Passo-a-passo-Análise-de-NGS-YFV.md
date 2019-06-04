@@ -11,6 +11,11 @@ Copiar os dados brutos (.fastqc.gz) da pasta do sequenciador para a pasta *fastq
 ```
 cp path/to/sequenced/files fastq/
 ```
+
+#### 2. Verificar a qualidade do sequenciamento
+```
+fastqc fastq/${FILE1}.fastq.gz fastq/${FILE2}.fastq.gz --outdir=passedQC/
+```
 #### 2. Filtros de qualidade e trimagem
 
 ```

@@ -1,0 +1,47 @@
+Welcome to the YFV wiki!
+Procedimentos para análise dos dados NGS brutos do genoma completo do Hepatitis C Virus via sequenciamento de amplicons com a plataforma Illumina.
+
+*Input*: Arquivos fastq.gz brutos de sequenciamento.
+
+#### 1. Criar estrutura de pastas
+```
+mkdir fastq reference mapped passedQC variants
+```
+Copiar os dados brutos (.fastqc.gz) da pasta do sequenciador para a pasta *fastq*
+```
+cp path/to/sequenced/files fastq/
+```
+#### 2. Filtros de qualidade e trimagem
+
+```
+cutadapt -q 25,25 -m 50 --max-n 0 -u 9 -u -5 -U 9 -U -5 -o passedQC/${FILE1}_cutadapt.fastq -p passedQC/${FILE2}_cutadapt.fastq fastq/${FILE1}.fastq.gz fastq/${FILE2}.fastq.gz > passedQC/summary_cutadapt.log
+```
+
+#### 3. Mapeamento dos reads com bwa
+
+Indexar a referência
+```
+bwa index reference/$REFERNCE.fasta
+```
+Alinhamento
+```
+bwa mem -t 12 reference/HCV_1AI.fasta passedQC/HCV1A_cutadapt_R1.fastq passedQC/HCV1A_cutadapt_R2.fastq | samtools view -b > mapped/$SAMPLE_mapped_$REFERENCE.bam
+```
+
+#### 4. Limpeza e ordenação dos alinhamentos com Samtools
+Remoção de reads com alinhamento secundário, suplementar, com qualidade de mapeamento < 30 ou não mapeados:
+```
+samtools view -F 800 -F 100 -F 4 -q 30 -b mapped/$SAMPLE_mapped_$REFERENCE.bam > mapped/$SAMPLE_mapped_$REFERENCE_clean.bam
+```
+Ordenar BAM
+```
+samtools sort mapped/$SAMPLE_mapped_${REFERENCE}_clean.bam > mapped/$SAMPLE_mapped_$REFERENCE_clean.bam_sorted.bam
+```
+Indexar BAM
+```
+samtools index mapped/$SAMPLE_mapped_${REFERENCE}_clean.bam_sorted.bam
+```
+
+#### 5. Chamada de variantes com FreeBayes
+freebayes -f reference/$REFERENCE.fasta -b mapped/$SAMPLE_mapped_$REFERENCE_clean.bam_sorted.bam \
+-v variants/variants_${FILE}.vcf -p 4 -F 0.1

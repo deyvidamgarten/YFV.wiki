@@ -1,5 +1,5 @@
 Welcome to the YFV wiki!
-Procedimentos para análise dos dados NGS brutos do genoma completo do Hepatitis C Virus via sequenciamento de amplicons com a plataforma Illumina.
+Procedimentos para análise dos dados NGS brutos do sequenciamento de genoma completo de YFV
 
 *Input*: Arquivos fastq.gz brutos de sequenciamento.
 

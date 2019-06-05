@@ -5,7 +5,7 @@ Procedimentos para análise dos dados NGS brutos do sequenciamento de genoma com
 
 #### 1. Criar estrutura de pastas
 
-Criadas as pastas que vão ficar salvas as sequências em formato fastaq e as análises realizadas. 
+Criar as pastas que vão ficar salvas as sequências em formato fastaq e as análises realizadas. 
 ```
 mkdir fastq reference mapped passedQC variants
 ```

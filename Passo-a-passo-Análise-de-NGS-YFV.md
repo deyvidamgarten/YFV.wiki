@@ -45,7 +45,7 @@ Alinhamento
 
 Para o alinhamento, inserimos o nome da referência, da sequência R1 e R2 (nomes dados após o cutadapt) e na parte depois de "-> mapped" colocamos o nome que queremos dar para a amostra e para a referência em formato .bam
 ```
-bwa mem -t 12 reference/HCV_1AI.fasta passedQC/HCV1A_cutadapt_R1.fastq passedQC/HCV1A_cutadapt_R2.fastq | samtools view -b > mapped/$SAMPLE_mapped_$REFERENCE.bam
+bwa mem -t 12 reference/YFV_ref.fasta passedQC/$Sample_cutadapt_R1.fastq passedQC/$Sample_cutadapt_R2.fastq | samtools view -b > mapped/$SAMPLE_mapped_$REFERENCE.bam
 ```
 
 #### 5. Limpeza e ordenação dos alinhamentos com Samtools

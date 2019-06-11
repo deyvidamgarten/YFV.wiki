@@ -12,7 +12,7 @@ mkdir fastq reference mapped passedQC variants
 Copiar os dados brutos (.fastqc.gz) da pasta do sequenciador para a pasta *fastq*.
 Esses dados brutos já estão organizados em uma pasta para cada sequência (R1 e R2)
 ```
-mv $FIL1 fastq/
+mv $FILE1 fastq/
 mv $FILE2 fastq/
 ```
 

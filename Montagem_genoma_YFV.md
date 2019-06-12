@@ -9,16 +9,19 @@ Usar os dados gerados pelo cutadapt (forward e reverse) para realizar esta etapa
 (pode ser que o notebook não aguente rodar pois, o genoma humano é muito grande)
 ```
 bwa mem -t 12 /stgisilon_reference/basespace_hg19/Homo_sapiens/UCSC/hg19/FASTA/genome.fa passedQC/SNS_VIROMA_R1.good.fastq passedQC/SNS_VIROMA_R2.good.fastq | samtools view -b > human_mapped/bwa_mapped_human.bam
+```
 
 #### 2. Filtrar reads unmapped em ambos os pares
 
 ```
 samtools view -u -f 12 -F 256 bwa_mapped_human.bam > bwa_mapped_human_unmapped.bam
+```
 
 #### 3. Extrair FASTQ do arquivo BAM
 
 ```
 bamToFastq -bam unmapped.bam -fq1 unmapped_reads1.fastq -fq2 unmapped_reads2.fastq
+```
 
 #### 4. Mapeamento dos reads com bwa
 

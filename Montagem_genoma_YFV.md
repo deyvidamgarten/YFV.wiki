@@ -5,16 +5,15 @@ Procedimentos para análise dos dados NGS brutos do sequenciamento de genoma com
 
 #### 1. Mapear genoma humano - remover contaminantes
 
+Antes, fazer download da ref do genoma humano. Vá até a pasta que você deseja salvar e digite
+```
+curl --output ./human_genome.fasta.gz http://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
+```
+
 Usar os dados gerados pelo cutadapt (forward e reverse) para realizar esta etapa. 
 (pode ser que o notebook não aguente rodar pois, o genoma humano é muito grande)
 ```
 bwa mem -t 12 /stgisilon_reference/basespace_hg19/Homo_sapiens/UCSC/hg19/FASTA/genome.fa passedQC/SNS_VIROMA_R1.good.fastq passedQC/SNS_VIROMA_R2.good.fastq | samtools view -b > human_mapped/bwa_mapped_human.bam
-```
-
-Antes, fazer download da ref do genoma humano. Vá até a pasta que você deseja salvar e digite
-```
-
-curl --output ./human_genome.fasta.gz http://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
 ```
 
 #### 2. Filtrar reads unmapped em ambos os pares

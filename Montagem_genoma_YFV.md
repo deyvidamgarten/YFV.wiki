@@ -10,7 +10,7 @@ Antes, fazer download da ref do genoma humano. Vá até a pasta que você deseja
 curl --output ./human_genome.fasta.gz http://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
 ```
 
-Usar os dados gerados pelo cutadapt (forward e reverse) para realizar esta etapa. 
+Usar os dados gerados pelo cutadapt (forward e reverse) para realizar esta etapa 
 (pode ser que o notebook não aguente rodar pois, o genoma humano é muito grande)
 ```
 bwa mem -t 12 /stgisilon_reference/basespace_hg19/Homo_sapiens/UCSC/hg19/FASTA/genome.fa passedQC/SNS_VIROMA_R1.good.fastq passedQC/SNS_VIROMA_R2.good.fastq | samtools view -b > human_mapped/bwa_mapped_human.bam

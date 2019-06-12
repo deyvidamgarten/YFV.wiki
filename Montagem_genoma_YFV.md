@@ -43,3 +43,9 @@ Para extrair o arquivo:
 ```
 bamToFastq -bam unmapped.bam -fq1 unmapped_reads1.fastq -fq2 unmapped_reads2.fastq
 ```
+
+#### 4. Realizar a montagem apenas com os reads que não mapearam em humano
+Spades
+```
+spades.py -1 passedQC/$SAMPLE1.fq -2 passedQC/$SAMPLE2.fq --trusted-contigs $REFERENCE_YFV.fasta -t 2 -m 2 -o assembly/
+```

@@ -33,6 +33,11 @@ samtools view -u -f 12 -F 256 bwa_mapped_human.bam > bwa_mapped_human_unmapped.b
 ```
 
 #### 3. Extrair FASTQ do arquivo BAM
+```
+Antes de realizar a extração, verificar se você possui o programa para executar o bamToFastq - o comando para instalar é: 
+
+conda install -c bioconda bedtools 
+```
 
 ```
 bamToFastq -bam unmapped.bam -fq1 unmapped_reads1.fastq -fq2 unmapped_reads2.fastq

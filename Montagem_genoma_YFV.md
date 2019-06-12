@@ -8,31 +8,17 @@ Procedimentos para análise dos dados NGS brutos do sequenciamento de genoma com
 Usar os dados gerados pelo cutadapt (forward e reverse) para realizar esta etapa. 
 (pode ser que o notebook não aguente rodar pois, o genoma humano é muito grande)
 ```
-mkdir fastq reference mapped passedQC variants
-```
-Copiar os dados brutos (.fastqc.gz) da pasta do sequenciador para a pasta *fastq*.
-Esses dados brutos já estão organizados em uma pasta para cada sequência (R1 e R2)
-```
-mv $FILE1 fastq/
-mv $FILE2 fastq/
-```
+bwa mem -t 12 /stgisilon_reference/basespace_hg19/Homo_sapiens/UCSC/hg19/FASTA/genome.fa passedQC/SNS_VIROMA_R1.good.fastq passedQC/SNS_VIROMA_R2.good.fastq | samtools view -b > human_mapped/bwa_mapped_human.bam
 
-#### 2. Verificar a qualidade do sequenciamento
+#### 2. Filtrar reads unmapped em ambos os pares
 
-Verificar a qualidade pois, a partir dela poderemos definir o melhor valor para o -q; 
-Definir em qual posição que irá trimmar os reads (para isso usamos o u e o U pois, são reads pareados e o "u"sozinho é apenas para reads não pareados); 
-Definir qual o tamanho mínimo de bases aceitas para a montagem da sequência.
 ```
-fastqc fastq/${FILE1}.fastq.gz fastq/${FILE2}.fastq.gz --outdir=passedQC/
-```
-Verificar o arquivo HTML em passedQC (na pasta)
+samtools view -u -f 12 -F 256 bwa_mapped_human.bam > bwa_mapped_human_unmapped.bam
 
-#### 3. Filtros de qualidade e trimagem
+#### 3. Extrair FASTQ do arquivo BAM
 
-Usaremos os parâmetros escolhidos no item anterior e usaremos o cutadapt para filtrar o que queremos e realizar a trimagem. Lembrar de colocar que não serão aceitos N's nas sequências. No primeiro R1 e R2, colocamos os nomes que queremos dar ao novo arquivo (após o "-o de output") e depois colocamos as amostras com o nome que está sendo usado até o momento.
 ```
-cutadapt -q 30,30 -m 50 --max-n 0 -u 9 -u -5 -U 9 -U -5 -o passedQC/${FILE1}_cutadapt.fastq -p passedQC/${FILE2}_cutadapt.fastq fastq/${FILE1}.fastq.gz fastq/${FILE2}.fastq.gz > passedQC/summary_cutadapt.log
-```
+bamToFastq -bam unmapped.bam -fq1 unmapped_reads1.fastq -fq2 unmapped_reads2.fastq
 
 #### 4. Mapeamento dos reads com bwa
 

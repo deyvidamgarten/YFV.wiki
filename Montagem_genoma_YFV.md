@@ -23,7 +23,7 @@ bwa index $reference
 Usar os dados gerados pelo cutadapt (forward e reverse) para realizar esta etapa 
 (pode ser que o notebook não aguente rodar pois, o genoma humano é muito grande)
 ```
-bwa mem -t 12 /stgisilon_reference/basespace_hg19/Homo_sapiens/UCSC/hg19/FASTA/genome.fa passedQC/SNS_VIROMA_R1.good.fastq passedQC/SNS_VIROMA_R2.good.fastq | samtools view -b > human_mapped/bwa_mapped_human.bam
+bwa mem -t 12 $REFERENCE.fasta passedQC/$SAMPLE1.fq passedQC/$SAMPLE2.fq | samtools view -b > human_mapped/bwa_mapped_human.bam
 ```
 
 #### 2. Filtrar reads unmapped em ambos os pares

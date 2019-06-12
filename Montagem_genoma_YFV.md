@@ -12,7 +12,7 @@ curl --output ./human_genome.fasta.gz http://hgdownload.soe.ucsc.edu/goldenPath/
 
 É necessário realizar o índex do genoma humano de referência
 ```
-boa índex $reference
+bwa index $reference
 ```
 
 Usar os dados gerados pelo cutadapt (forward e reverse) para realizar esta etapa 

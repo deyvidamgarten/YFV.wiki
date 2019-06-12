@@ -41,7 +41,7 @@ conda install -c bioconda bedtools
 
 Para extrair o arquivo: 
 ```
-bamToFastq -bam unmapped.bam -fq1 unmapped_reads1.fastq -fq2 unmapped_reads2.fastq
+bamToFastq -i unmapped.bam -fq unmapped_reads1.fastq -fq2 unmapped_reads2.fastq
 ```
 
 #### 4. Realizar a montagem apenas com os reads que não mapearam em humano

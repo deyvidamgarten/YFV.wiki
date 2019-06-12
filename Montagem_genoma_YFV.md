@@ -12,7 +12,6 @@ curl --output ./human_genome.fasta.gz http://hgdownload.soe.ucsc.edu/goldenPath/
 
 Após realizar o download, o arquivo estará numa pasta .zip - executar o comando abaixo para extrair os dados
 ```
-
 gunzip $REFERENCE
 ```
 
